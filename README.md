@@ -26,37 +26,11 @@ CoStrict 是一款免费开源的 AI 辅助编程工具，专为企业级开发�
 | **安全合规** | 权限模式分级、Policy 策略网关、Worktree 隔离、审计日志 |
 | **跨平台** | macOS / Windows / Linux |
 
-> **注意**：本仓库仅负责二进制打包与发布。CoStrict 源码及详细文档请访问 [zgsm-sangfor/csc](https://github.com/zgsm-sangfor/csc)。
+
 
 ---
 
-## 发布说明
 
-推送以 `v` 开头的 tag 到本仓库后，GitHub Actions 会自动：
-
-1. 拉取 [csc](https://github.com/zgsm-sangfor/csc) 仓库的 `main` 分支最新代码
-2. 执行 `bun install` 与 `bun run build`
-3. 使用 `bun build --compile` 编译以下目标平台二进制：
-   - `linux-x64`、`linux-x64-baseline`、`linux-x64-musl`、`linux-x64-musl-baseline`
-   - `linux-arm64`、`linux-arm64-musl`
-   - `windows-x64`、`windows-x64-baseline`、`windows-arm64`
-   - `darwin-arm64`、`darwin-x64`、`darwin-x64-baseline`
-4. 打包为 `.tar.gz`（Linux / macOS）或 `.zip`（Windows）
-5. 创建 GitHub Release 并上传资源
-
-> **前置条件**：csc 源码仓库为私有仓库，需要在 `Settings → Secrets and variables → Actions` 中配置以下 Secrets：
->
-> - `CSC_PAT`：对 `zgsm-sangfor/csc` 有 read 权限的 Personal Access Token，用于工作流拉取代码
-> - `SSH_PRIVATE_KEY`：有权限访问 `zgsm-ai/costrict-review` 的 SSH 私钥（对应公钥需配置为 Deploy Key 或用户密钥），用于构建阶段下载 Builtin Review Skills
-
-示例：
-
-```bash
-git tag v4.2.16
-git push origin v4.2.16
-```
-
-Release 资源命名：`csc-{version}-{target}.{tar.gz|zip}`
 
 ### 二进制架构说明
 

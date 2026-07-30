@@ -38,7 +38,8 @@ CoStrict 是一款免费开源的 AI 辅助编程工具，专为企业级开发�
 2. 执行 `bun install` 与 `bun run build`
 3. 使用 `bun build --compile` 编译以下目标平台二进制：
    - `linux-x64`、`linux-x64-baseline`、`linux-x64-musl`、`linux-x64-musl-baseline`
-   - `windows-x64`、`windows-x64-baseline`
+   - `linux-arm64`、`linux-arm64-musl`
+   - `windows-x64`、`windows-x64-baseline`、`windows-arm64`
    - `darwin-arm64`、`darwin-x64`、`darwin-x64-baseline`
 4. 打包为 `.tar.gz`（Linux / macOS）或 `.zip`（Windows）
 5. 创建 GitHub Release 并上传资源
@@ -65,8 +66,11 @@ Release 资源命名：`csc-{version}-{target}.{tar.gz|zip}`
 | `linux-x64-baseline` | `csc-4.2.16-linux-x64-baseline.tar.gz` | x86_64（Linux，baseline） | 老 CPU 或虚拟化环境的 Linux 服务器，兼容仅支持 x86-64-v1 指令集（SSE3）的处理器 |
 | `linux-x64-musl` | `csc-4.2.16-linux-x64-musl.tar.gz` | x86_64（Linux musl） | Alpine Linux 及其他基于 musl libc 的发行版（如容器镜像 `alpine`） |
 | `linux-x64-musl-baseline` | `csc-4.2.16-linux-x64-musl-baseline.tar.gz` | x86_64（musl，baseline） | Alpine Linux + 老 CPU 的组合场景 |
+| `linux-arm64` | `csc-4.2.16-linux-arm64.tar.gz` | ARM64（Linux glibc） | AWS Graviton / Graviton2 / Graviton3 实例、树莓派 4/5、ARM 服务器（Ubuntu/Debian/RHEL on ARM） |
+| `linux-arm64-musl` | `csc-4.2.16-linux-arm64-musl.tar.gz` | ARM64（Linux musl） | Alpine Linux on ARM、嵌入式 ARM 设备、musl libc 容器镜像 |
 | `windows-x64` | `csc-4.2.16-windows-x64.zip` | x86_64（Windows） | Windows 10 / 11 及 Windows Server（需要较新 CPU） |
 | `windows-x64-baseline` | `csc-4.2.16-windows-x64-baseline.zip` | x86_64（Windows，baseline） | 老 CPU 的 Windows 机器 |
+| `windows-arm64` | `csc-4.2.16-windows-arm64.zip` | ARM64（Windows） | Surface Pro X、Surface Laptop 7、Copilot+ PC、ThinkPad X13s 等 Windows on ARM 设备 |
 | `darwin-arm64` | `csc-4.2.16-darwin-arm64.tar.gz` | ARM64（Apple Silicon） | M1 / M2 / M3 / M4 芯片的 Mac |
 | `darwin-x64` | `csc-4.2.16-darwin-x64.tar.gz` | x86_64（Intel Mac） | Intel 芯片的 Mac（2019 年及之后的型号一般可用） |
 | `darwin-x64-baseline` | `csc-4.2.16-darwin-x64-baseline.tar.gz` | x86_64（Intel Mac，baseline） | 更老的 Intel Mac 或 Hackintosh 等兼容性场景 |
@@ -75,9 +79,12 @@ Release 资源命名：`csc-{version}-{target}.{tar.gz|zip}`
 
 - **Apple Silicon Mac（M 系列）** → `darwin-arm64`
 - **Intel Mac** → 先尝试 `darwin-x64`，若报 `Illegal instruction` 错误则改用 `darwin-x64-baseline`
-- **普通 Linux 服务器** → `linux-x64`；运行报错 `Illegal instruction`（老 CPU、低端 VPS）→ `linux-x64-baseline`
-- **Alpine Linux / Docker `alpine` 镜像** → `linux-x64-musl`（或老 CPU 时用 `linux-x64-musl-baseline`）
-- **Windows** → `windows-x64`；老机器报指令集错误 → `windows-x64-baseline`
+- **普通 Linux 服务器（x86_64）** → `linux-x64`；运行报错 `Illegal instruction`（老 CPU、低端 VPS）→ `linux-x64-baseline`
+- **Alpine Linux / Docker `alpine` 镜像（x86_64）** → `linux-x64-musl`（或老 CPU 时用 `linux-x64-musl-baseline`）
+- **AWS Graviton / ARM 服务器** → `linux-arm64`
+- **Alpine Linux on ARM** → `linux-arm64-musl`
+- **Windows（x86_64）** → `windows-x64`；老机器报指令集错误 → `windows-x64-baseline`
+- **Windows on ARM（Surface Pro X 等）** → `windows-arm64`
 
 > `baseline` 版本仅使用 x86-64 最基础的指令集（SSE3 级别），兼容性最好但性能略低；非 `baseline` 版本启用了 AVX2 等现代指令集优化，在新型 CPU 上运行更快。
 

@@ -33,7 +33,7 @@ jobs:
           echo "tag_name=${TAG_NAME}" >> "$GITHUB_OUTPUT"
           echo "is_tag=${IS_TAG}" >> "$GITHUB_OUTPUT"
 
-          MATRIX='["linux-x64","linux-x64-baseline","linux-x64-musl","linux-x64-musl-baseline","windows-x64","windows-x64-baseline","darwin-arm64","darwin-x64","darwin-x64-baseline"]'
+          MATRIX='["linux-x64","linux-x64-baseline","linux-x64-musl","linux-x64-musl-baseline","linux-arm64","linux-arm64-musl","windows-x64","windows-x64-baseline","windows-arm64","darwin-arm64","darwin-x64","darwin-x64-baseline"]'
           echo "matrix=${MATRIX}" >> "$GITHUB_OUTPUT"
 
   build:
@@ -88,11 +88,20 @@ jobs:
             linux-x64-musl-baseline)
               bun build dist/cli.js --compile --target=bun-linux-x64-musl-baseline --outfile "dist/csc-${TARGET}"
               ;;
+            linux-arm64)
+              bun build dist/cli.js --compile --target=bun-linux-arm64 --outfile "dist/csc-${TARGET}"
+              ;;
+            linux-arm64-musl)
+              bun build dist/cli.js --compile --target=bun-linux-arm64-musl --outfile "dist/csc-${TARGET}"
+              ;;
             windows-x64)
               bun build dist/cli.js --compile --target=bun-windows-x64 --outfile "dist/csc-${TARGET}.exe"
               ;;
             windows-x64-baseline)
               bun build dist/cli.js --compile --target=bun-windows-x64-baseline --outfile "dist/csc-${TARGET}.exe"
+              ;;
+            windows-arm64)
+              bun build dist/cli.js --compile --target=bun-windows-arm64 --outfile "dist/csc-${TARGET}.exe"
               ;;
             darwin-arm64)
               bun build dist/cli.js --compile --target=bun-darwin-arm64 --outfile "dist/csc-${TARGET}"
